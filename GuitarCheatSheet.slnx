@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="guitarcheatsheet.core/GuitarCheatSheet.Core.csproj" />
+  <Project Path="guitarcheatsheet.frontend/GuitarCheatSheet.Frontend.csproj" />
+  <Project Path="test.endtoend/Test.EndToEnd.csproj" />
+  <Project Path="test.unit/Test.Unit.csproj" />
+</Solution>
