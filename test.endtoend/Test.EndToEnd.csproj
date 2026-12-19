@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <FrontendDir>..\guitarcheatsheet.frontend\</FrontendDir>
+    <Frontend>$(FrontendDir)GuitarCheatSheet.Frontend.csproj</Frontend>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AwesomeAssertions" Version="9.6.0" />
+    <PackageReference Include="Microsoft.Playwright" Version="1.66.1" />
+    <PackageReference Include="xunit.v3" Version="4.0.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <ProjectReference Include="$(Frontend)"
+        ReferenceOutputAssembly="false"
+        SkipGetTargetFrameworkProperties="true" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <Target Name="PublishSiteUnderTest" BeforeTargets="Build">
+    <PropertyGroup>
+      <SiteDir>$(MSBuildProjectDirectory)\$(OutDir)site\</SiteDir>
+    </PropertyGroup>
+    <MSBuild Projects="$(Frontend)"
+        Targets="Publish"
+        Properties="Configuration=$(Configuration);PublishDir=$(SiteDir)"
+        RemoveProperties="TargetFramework;RuntimeIdentifier" />
+  </Target>
+
+</Project>

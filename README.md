@@ -1,22 +1,23 @@
-guitarcheatsheet
-================
+Guitar cheat sheet
+===================
+A cheat sheet for my guitar, because I have to learn it in some way.
 
-A cheat sheet for my guitar (ukelele), because I have to learn it in some way.
+Built using C# and [WASM](https://netwasm.com/).
 
-Installation
+
+Build & Run
 ------------
-To run this you need `python`, `tkinter`, `PIL` and the mattycontrols library.
+Prerequisites: Install the dotnet 10.0.303 SDK or newer.
+- Build with `dotnet build`
+- Run with `dotnet run --project guitarcheatsheet.frontend`, then open [http://localhost:5080/](http://localhost:5080/)
+- Run unit tests: `dotnet test --project test.unit`
+- Run end-to-end tests (needs Firefox): `dotnet test --project test.endtoend`
 
-For windows you can install python here: https://www.python.org/downloads/.
-It should install `tkinter` automatically. To install `PIL`, type `pip install Pillow` in a command prompt.
 
-For ubuntu: `sudo apt install python3 python3-pil.imagetk python3-tk`.
-
-Clone https://github.com/Mattias1/mattycontrols and add the folder its' in to the PYTHONPATH
-(for example, add `export PYTHONPATH=~/python` to your bash alias).
-
-Once installed you can run with `python3 run`.
-
-Create a binary
----------------
-Run `pyinstaller -F run` (after installing pyinstaller with `pip install pyinstaller` if necessary)
+Build a release
+----------------
+WIP
+- Build with `dotnet publish guitarcheatsheet.frontend -c Release`.
+- Copy files from `guitarcheatsheet.frontend/bin/Release/net10.0-netwasm/publish` to a webserver.
+- You may need to set the Content-Type of `.wasm` files to `application/wasm` and `.mjs` to `text/javascript`
+  (unfortunately not all webservers do that correctly yet) or modify your Content-Security-Policy header.
